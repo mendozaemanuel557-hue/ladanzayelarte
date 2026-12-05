@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Descubre el arte de la danza: estilos, inspiración y movimiento.">
+  <title>Proyecto de Danza</title>
+  <style>
+    :root {
+      --ink: #171717;
+      --cream: #fffdf1;
+      --orange: #ff8e68;
+      --pink: #ffd1dc;
+      --lime: #e7ef9a;
+      --blue: #72a7d8;
+      --white: #ffffff;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        linear-gradient(rgba(114,167,216,.16) 1px, transparent 1px),
+        var(--cream);
+      background-size: 100% 28px;
+      font-family: "Comic Sans MS", "Trebuchet MS", Arial, sans-serif;
+    }
+    img { display: block; width: 100%; }
+    a { color: inherit; text-decoration: none; }
+
+    .nav {
+      height: 78px;
+      padding: 0 5vw;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 3px solid var(--ink);
+      background: #fff4a8;
+      position: relative;
+      z-index: 10;
+    }
+    .nav::after {
+      content: "TRABAJO";
+      position: absolute;
+      right: 20%;
+      top: 24px;
+      color: #e14a61;
+      font-family: "Comic Sans MS", cursive;
+      font-size: 14px;
+      font-weight: 700;
+      transform: rotate(7deg);
+      border: 2px solid #e14a61;
+      padding: 2px 8px;
+    }
+    .brand {
+      font-family: "Comic Sans MS", "Trebuchet MS", Arial, sans-serif;
+      font-size: 22px;
+      font-weight: 700;
+      border: 2px solid var(--ink);
+      padding: 7px 10px;
+      transform: rotate(-2deg);
+      background: var(--white);
+    }
+    .nav-links {
+      display: flex;
+      gap: 34px;
+      align-items: center;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .nav-links a { transition: color 180ms ease; }
+    .nav-links a:hover { color: var(--orange); }
+    .menu-btn {
+      display: none;
+      border: 0;
+      background: transparent;
+      font-size: 24px;
+      cursor: pointer;
+    }
+
+    .hero {
+      min-height: 620px;
+      display: grid;
+      grid-template-columns: 44% 56%;
+      overflow: hidden;
+    }
+    .hero-copy {
+      padding: 76px 5vw 55px;
+      border-right: 3px solid var(--ink);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background:
+        linear-gradient(rgba(114,167,216,.22) 1px, transparent 1px),
+        #fffef8;
+      background-size: 100% 28px;
+    }
+    .eyebrow {
+      margin: 0 0 20px;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--lime);
+      width: fit-content;
+      padding: 6px 9px;
+      border: 2px solid var(--ink);
+      transform: rotate(-1deg);
+    }
+    h1 {
+      margin: 0;
+      max-width: 560px;
+      font-family: "Comic Sans MS", "Trebuchet MS", Arial, sans-serif;
+      font-size: clamp(48px, 7vw, 82px);
+      line-height: 1;
+      letter-spacing: -0.04em;
+      font-weight: 700;
+      text-decoration: underline;
+      text-decoration-color: var(--pink);
+      text-decoration-thickness: 10px;
+      text-underline-offset: -3px;
+    }
+    h1 em {
+      color: var(--orange);
+      font-weight: 600;
+    }
+    .hero-copy > p:not(.eyebrow) {
+      max-width: 410px;
+      margin: 30px 0 32px;
+      line-height: 1.7;
+      color: #55504a;
+      background: #fff;
+      border: 2px solid var(--ink);
+      padding: 12px 14px;
+      box-shadow: 5px 5px 0 var(--pink);
+    }
+    .button {
+      width: fit-content;
+      padding: 15px 22px;
+      border: 2px solid var(--ink);
+      border-radius: 8px;
+      box-shadow: 4px 4px 0 var(--ink);
+      font-size: 14px;
+      font-weight: 600;
+      transition: 180ms ease;
+    }
+    .button:hover {
+      background: var(--lime);
+      color: var(--ink);
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0 var(--ink);
+    }
+    .hero-image {
+      position: relative;
+      min-height: 620px;
+    }
+    .hero-image img {
+      height: 100%;
+      object-fit: cover;
+      object-position: center 32%;
+    }
+    .hero-image::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(0,0,0,.03), transparent 50%);
+    }
+    .orbit {
+      position: absolute;
+      right: 28px;
+      bottom: 28px;
+      z-index: 2;
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      background: var(--lime);
+      display: grid;
+      place-items: center;
+      text-align: center;
+      font-family: "Comic Sans MS", "Trebuchet MS", Arial, sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      transform: rotate(-8deg);
+      border: 3px solid var(--ink);
+      box-shadow: 5px 5px 0 var(--ink);
+    }
+
+    .styles {
+      padding: 90px 5vw 100px;
+      background:
+        linear-gradient(90deg, transparent 35px, #f2aeb5 36px, transparent 37px),
+        repeating-linear-gradient(#ffffff 0, #ffffff 27px, #b8d0e8 28px);
+    }
+    .section-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      margin-bottom: 38px;
+      background: rgba(255,255,255,.78);
+      border: 2px solid var(--ink);
+      padding: 18px 20px;
+      box-shadow: 6px 6px 0 #7da6d1;
+    }
+    .section-head h2 {
+      margin: 0;
+      font-family: "Comic Sans MS", "Trebuchet MS", Arial, sans-serif;
+      font-size: clamp(38px, 5vw, 56px);
+      letter-spacing: -0.03em;
+    }
+    .section-head p {
+      max-width: 330px;
+      margin: 0 0 8px;
+      color: #666;
+      line-height: 1.6;
+    }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      transform: rotate(-0.3deg);
+    }
+    .card {
+      position: relative;
+      min-height: 430px;
+      overflow: hidden;
+      border: 3px solid var(--ink);
+      box-shadow: 7px 7px 0 var(--ink);
+      background: white;
+    }
+    .card img {
+      height: 100%;
+      object-fit: cover;
+      transition: transform 500ms ease;
+    }
+    .card:hover img { transform: scale(1.035); }
+    .card-label {
+      position: absolute;
+      left: 18px;
+      right: 18px;
+      bottom: 18px;
+      min-height: 74px;
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(255, 253, 248, 0.94);
+      backdrop-filter: blur(8px);
+      border: 2px solid var(--ink);
+      transform: rotate(1deg);
+    }
+    .card-label h3 {
+      margin: 0;
+      font-family: "Comic Sans MS", "Trebuchet MS", Arial, sans-serif;
+      font-size: 22px;
+    }
+    .arrow {
+      width: 38px;
+      height: 38px;
+      border: 1px solid var(--ink);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      transition: 180ms ease;
+    }
+    .card:hover .arrow {
+      background: var(--orange);
+      border-color: var(--orange);
+      color: white;
+    }
+
+    .manifesto {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background:
+        radial-gradient(circle at 10% 20%, rgba(255,255,255,.5) 0 4px, transparent 5px),
+        var(--pink);
+      border-top: 3px solid var(--ink);
+    }
+    .manifesto-image {
+      min-height: 500px;
+    }
+    .manifesto-image img {
+      height: 100%;
+      object-fit: cover;
+    }
+    .manifesto-copy {
+      padding: 70px 8vw;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .manifesto-copy h2 {
+      margin: 8px 0 24px;
+      max-width: 560px;
+      font-family: "Comic Sans MS", "Trebuchet MS", Arial, sans-serif;
+      font-size: clamp(38px, 5vw, 58px);
+      line-height: 1;
+      letter-spacing: -0.04em;
+      background: #fff;
+      border: 2px solid var(--ink);
+      padding: 12px;
+      box-shadow: 7px 7px 0 var(--lime);
+    }
+    .manifesto-copy p {
+      max-width: 520px;
+      line-height: 1.8;
+    }
+    .manifesto-copy .button { margin-top: 14px; }
+
+    footer {
+      min-height: 190px;
+      padding: 44px 5vw;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #91bed8;
+      color: var(--ink);
+      border-top: 3px solid var(--ink);
+    }
+    footer .brand { font-size: 32px; }
+    .footer-right {
+      display: flex;
+      gap: 28px;
+      font-size: 13px;
+    }
+
+    @media (max-width: 860px) {
+      .nav { height: 68px; }
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 68px;
+        left: 0;
+        right: 0;
+        padding: 24px 5vw;
+        background: var(--cream);
+        border-bottom: 1px solid rgba(23,23,23,.12);
+      }
+      .nav-links.open { display: flex; }
+      .menu-btn { display: block; }
+      .hero { grid-template-columns: 1fr; }
+      .hero-copy { min-height: 430px; }
+      .hero-image { min-height: 480px; }
+      .cards { grid-template-columns: 1fr; }
+      .card { min-height: 480px; }
+      .section-head { align-items: start; flex-direction: column; gap: 18px; }
+      .manifesto { grid-template-columns: 1fr; }
+      .manifesto-image { min-height: 420px; }
+      .manifesto-copy { min-height: 440px; }
+      footer { align-items: flex-start; flex-direction: column; gap: 30px; }
+    }
+    @media (max-width: 520px) {
+      h1 { font-size: 58px; }
+      .hero-copy { padding-top: 56px; }
+      .hero-image, .card { min-height: 420px; }
+      .orbit { width: 92px; height: 92px; font-size: 14px; }
+      .styles { padding-top: 65px; }
+      .manifesto-copy { padding: 60px 7vw; }
+      .footer-right { flex-direction: column; gap: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav" aria-label="Navegación principal">
+    <a class="brand" href="#">✿ La Danza</a>
+    <div class="nav-links" id="navLinks">
+      <a href="#estilos">1. Estilos</a>
+      <a href="#nosotros">2. ¿Por qué bailo?</a>
+      <a href="#contacto">3. Conclusión</a>
+    </div>
+    <button class="menu-btn" id="menuBtn" aria-label="Abrir menú" aria-expanded="false">☰</button>
+  </nav>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Trabajo de Artes • 1er semestre</p>
+        <h1>Mi proyecto sobre la <em>danza</em></h1>
+        <p>La danza es una forma de expresión muy bonita. En este trabajo voy a explicar algunos estilos que me parecieron interesantes.</p>
+        <a class="button" href="#estilos">Ir a los estilos →</a>
+      </div>
+      <div class="hero-image">
+        <img src="https://images.unsplash.com/photo-1508700929628-666bc8bd84ea?auto=format&fit=crop&w=1400&q=85" alt="Bailarina realizando una coreografía">
+        <div class="orbit">mueve<br>tu alma</div>
+      </div>
+    </section>
+
+    <section class="styles" id="estilos">
+      <div class="section-head">
+        <h2>1. Estilos de danza</h2>
+        <p><strong>Investigación:</strong> Estos son algunos estilos que encontré y me gustaron para hacer este proyecto.</p>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1547153760-18fc86324498?auto=format&fit=crop&w=900&q=85" alt="Bailarina de ballet">
+          <div class="card-label">
+            <h3>Ballet clásico</h3>
+            <span class="arrow">↗</span>
+          </div>
+        </article>
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1504609773096-104ff2c73ba4?auto=format&fit=crop&w=900&q=85" alt="Grupo bailando contemporáneo">
+          <div class="card-label">
+            <h3>Contemporáneo</h3>
+            <span class="arrow">↗</span>
+          </div>
+        </article>
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1546484396-fb3fc6f95f98?auto=format&fit=crop&w=900&q=85" alt="Bailarina en movimiento">
+          <div class="card-label">
+            <h3>Estilo urbano</h3>
+            <span class="arrow">↗</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="manifesto" id="nosotros">
+      <div class="manifesto-image">
+        <img src="https://images.unsplash.com/photo-1518834107812-67b0b7c58434?auto=format&fit=crop&w=1000&q=85" alt="Bailarina expresiva en escena">
+      </div>
+      <div class="manifesto-copy">
+        <p class="eyebrow">2. ¿Por qué me gusta la danza?</p>
+        <h2>El cuerpo puede expresar muchas cosas.</h2>
+        <p>Creo que bailar es una manera divertida de mostrar emociones y pasar tiempo con otras personas. Además, ayuda a hacer ejercicio y mejorar la coordinación.</p>
+        <a class="button" href="#contacto">Ir a la conclusión →</a>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contacto">
+    <a class="brand" href="#">La Danza — Trabajo final</a>
+    <div class="footer-right">
+      <span>Asignatura: Artes</span>
+      <span>Grado: 1° semestre</span>
+      <span>Curso: Preparatoria</span>
+    </div>
+  </footer>
+
+  <script>
+    const menuBtn = document.getElementById("menuBtn");
+    const navLinks = document.getElementById("navLinks");
+
+    menuBtn.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
+      menuBtn.setAttribute("aria-expanded", String(isOpen));
+      menuBtn.textContent = isOpen ? "×" : "☰";
+    });
+
+    navLinks.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        menuBtn.setAttribute("aria-expanded", "false");
+        menuBtn.textContent = "☰";
+      });
+    });
+  </script>
+</body>
+</html>
